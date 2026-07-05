@@ -1,0 +1,16 @@
+/* Global dark background and text color reset */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #111827; /* bg-gray-900 */
+  color: #f3f4f6; /* text-gray-100 */
+}
+
+/* Tailwind utility simulation */
+.text-gray-100 { color: #f3f4f6 !important; }
+.text-white { color: #ffffff !important; }
+.font-bold { font-weight: 700 !important; }
+.tracking-widest { letter-spacing: 0.1em !important; }
+.uppercase { text-transform: uppercase !important; }
+.bg-gray-900 { background-color: #111827 !important; }

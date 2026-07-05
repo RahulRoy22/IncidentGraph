@@ -1,0 +1,58 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <h1>IncidentGraph</h1>
+    </div>
+    
+    <div class="search-panel">
+      <h3>DevOps Memory Mesh</h3>
+      <p class="subtitle">Query historical incidents and topology to determine root cause.</p>
+      
+      <div class="input-group">
+        <label>Dataset</label>
+        <input type="text" [(ngModel)]="datasetName" class="form-input">
+      </div>
+      
+      <div class="input-group">
+        <label>Semantic Search Query</label>
+        <textarea [(ngModel)]="searchQuery" rows="4" class="form-input"></textarea>
+      </div>
+      
+      <button class="btn-primary" (click)="search()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Recall Context</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+      </button>
+    </div>
+
+    <div class="results-panel" *ngIf="results.length > 0">
+      <h3>Contextual Results</h3>
+      <div class="result-card" *ngFor="let result of results">
+        <p>{{ result | json | slice:0:150 }}...</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Graph View -->
+  <main class="graph-view">
+    <header class="graph-header">
+      <h2>Topology Blast Radius</h2>
+      <div class="legend">
+        <span class="legend-item"><span class="dot healthy"></span> Healthy</span>
+        <span class="legend-item"><span class="dot incident"></span> Incident</span>
+      </div>
+    </header>
+    
+    <div #cyElement class="cytoscape-container"></div>
+    
+    <!-- Empty state before search -->
+    <div class="empty-state" *ngIf="results.length === 0 && !isLoading">
+      <div class="empty-icon">⌘</div>
+      <h3>No context loaded</h3>
+      <p>Run a recall query to visualise the memory mesh.</p>
+    </div>
+  </main>
+</div>
